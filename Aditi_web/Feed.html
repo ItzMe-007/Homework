@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layout Fix</title>
+    <style>
+        body { background-color: #fff; margin: 20px; }
+        
+        .layout-container {
+            display: grid;
+            /* 4 columns: Sidebar, Icon, Main, RightBar */
+            grid-template-columns: 80px 40px 1fr 60px;
+            /* Each row height matches your drawing proportions */
+            grid-auto-rows: minmax(40px, auto); 
+            gap: 12px;
+            max-width: 800px;
+            margin: 0 auto;
+            /* We map out the exact "drawing" here */
+            grid-template-areas: 
+                "head head head head"
+                "side icon1 main1 r-top"
+                "side icon2 main2 r-top"
+                "side icon3 main3 .    "
+                "side icon4 main4 r-bot"
+                "side icon5 main5 r-bot"
+                "side icon6 main6 r-bot"
+                ".    icon7 main7 .    "
+                ".    icon8 main8 .    "
+                ".    icon9 main9 .    "
+                "foot foot foot foot";
+        }
+
+        .box { background-color: #534c4c; border-radius: 2px; }
+
+        /* Assigning blocks to the map above */
+        .header { grid-area: head; height: 60px; }
+        .footer { grid-area: foot; height: 40px; margin-top: 10px; }
+        .sidebar-left { grid-area: side; }
+        .right-top { grid-area: r-top; }
+        .right-bot { grid-area: r-bot; }
+
+        /* Utility classes for the repetitive rows */
+        .icon { background-color: #615d5d; height: 40px; }
+        .content { background-color: #585858; height: 40px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="layout-container">
+        <div class="box header"></div>
+        <div class="box sidebar-left"></div>
+
+        <div class="box icon" style="grid-area: icon1"></div>
+        <div class="box content" style="grid-area: main1"></div>
+        <div class="box right-top"></div>
+        
+        <div class="box icon" style="grid-area: icon2"></div>
+        <div class="box content" style="grid-area: main2"></div>
+
+        <div class="box icon" style="grid-area: icon3"></div>
+        <div class="box content" style="grid-area: main3"></div>
+
+        <div class="box icon" style="grid-area: icon4"></div>
+        <div class="box content" style="grid-area: main4"></div>
+        <div class="box right-bot"></div>
+
+        <div class="box icon" style="grid-area: icon5"></div>
+        <div class="box content" style="grid-area: main5"></div>
+        
+        <div class="box icon" style="grid-area: icon6"></div>
+        <div class="box content" style="grid-area: main6"></div>
+
+        <div class="box icon" style="grid-area: icon7"></div>
+        <div class="box content" style="grid-area: main7"></div>
+        <div class="box icon" style="grid-area: icon8"></div>
+        <div class="box content" style="grid-area: main8"></div>
+        <div class="box icon" style="grid-area: icon9"></div>
+        <div class="box content" style="grid-area: main9"></div>
+
+        <div class="box footer"></div>
+    </div>
+
+</body>
+</html>

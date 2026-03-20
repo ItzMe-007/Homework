@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #f8f8f8;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .canvas {
+            background-color: white;
+            padding: 20px;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border: 1px solid #ddd;
+        }
+
+        .box { background-color: black; min-height: 40px; }
+
+        /* Top Header Area */
+        .header { height: 40px; width: 100%; }
+
+        /* Main Body: Sidebar + Grid */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 1fr 3fr; /* Sidebar width vs Content width */
+            gap: 20px;
+        }
+
+        /* Left Side: Vertical stack */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .side-large { height: 200px; }
+        .side-small { height: 80px; }
+        .side-tiny  { height: 50px; }
+
+        /* Right Side: 3x3 Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 120px);
+            gap: 15px;
+        }
+
+        /* Footer: Note that it is aligned to the right-side columns in your image */
+        .footer-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+        }
+        .footer-box { grid-column: 2; height: 60px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="canvas">
+        <div class="box header"></div>
+
+        <div class="main-layout">
+            <div class="sidebar">
+                <div class="box side-large"></div>
+                <div class="box side-small"></div>
+                <div class="box side-tiny"></div>
+            </div>
+
+            <div class="content-grid">
+                <div class="box"></div><div class="box"></div><div class="box"></div>
+                <div class="box"></div><div class="box"></div><div class="box"></div>
+                <div class="box"></div><div class="box"></div><div class="box"></div>
+            </div>
+        </div>
+
+        <div class="footer-wrapper">
+            <div class="box footer-box"></div>
+        </div>
+    </div>
+
+</body>
+</html>

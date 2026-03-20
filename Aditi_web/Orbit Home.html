@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Layout</title>
+    <style>
+        body {
+            background-color: #fff;
+            margin: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            display: grid;
+            /* 12 columns allow for easy 3-column and 2-column splits */
+            grid-template-columns: repeat(12, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .box {
+            background-color: #494747;
+            border-radius: 2px;
+        }
+
+        /* Top Row: Split 3-col and 5-col with a gap in between */
+        .top-left { 
+            grid-column: 1 / 4; 
+            height: 50px; 
+        }
+        .top-right { 
+            grid-column: 8 / 13; 
+            height: 50px; 
+        }
+
+        /* Hero Row: Full Width */
+        .hero { 
+            grid-column: 1 / 13; 
+            height: 300px; 
+        }
+
+        /* Feature Row: Three Equal Columns (Each spans 4 of the 12 columns) */
+        .col { 
+            grid-column: span 4; 
+            height: 250px; 
+        }
+
+        /* Footer Row: Full Width */
+        .footer { 
+            grid-column: 1 / 13; 
+            height: 60px; 
+        }
+
+        /* Responsive stack for mobile devices */
+        @media (max-width: 600px) {
+            .box { grid-column: 1 / 13 !important; }
+            .top-left, .top-right { height: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box top-left"></div>
+        <div class="box top-right"></div>
+
+        <div class="box hero"></div>
+
+        <div class="box col"></div>
+        <div class="box col"></div>
+        <div class="box col"></div>
+
+        <div class="box footer"></div>
+    </div>
+
+</body>
+</html>

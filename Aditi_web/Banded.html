@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bento Grid Layout</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .container {
+            display: grid;
+            /* Creates a grid with 4 columns */
+            grid-template-columns: repeat(4, 1fr);
+            /* Defines the gap between the boxes */
+            gap: 15px;
+            width: 90%;
+            max-width: 800px;
+        }
+
+        /* Base style for all blocks */
+        .block {
+            background-color: #4d4c4c;
+            border-radius: 4px;
+            min-height: 100px;
+        }
+
+        /* Top Bar - Left and Right */
+        .top-left { grid-column: 1 / 2; height: 50px; }
+        .top-right { grid-column: 4 / 5; height: 50px; }
+
+        /* Large Hero Section */
+        .hero { 
+            grid-column: 1 / 5; 
+            height: 250px; 
+        }
+
+        /* Middle Row */
+        .mid-small { grid-column: 1 / 2; height: 180px; }
+        .mid-large { grid-column: 2 / 5; height: 180px; }
+
+        /* Bottom Row */
+        .bot-large { grid-column: 1 / 4; height: 200px; }
+        .bot-small { grid-column: 4 / 5; height: 200px; }
+
+        /* Mobile Responsive adjustment */
+        @media (max-width: 600px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .block {
+                grid-column: 1 / -1 !important;
+                height: 150px !important;
+            }
+            .top-left, .top-right { height: 50px !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="block top-left"></div>
+        <div style="grid-column: 2 / 4;"></div> <div class="block top-right"></div>
+
+        <div class="block hero"></div>
+
+        <div class="block mid-small"></div>
+        <div class="block mid-large"></div>
+
+        <div class="block bot-large"></div>
+        <div class="block bot-small"></div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 15px;
+            width: 100%;
+            max-width: 700px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px solid #ccc;
+        }
+
+        /* Base box styling */
+        .box {
+            background-color: rgb(68, 65, 65);
+            min-height: 20px;
+        }
+
+        .header { height: 30px; }
+        .hero { height: 180px; }
+        .footer { height: 40px; }
+
+        /* Middle Layout: Sidebar + Main Content Area */
+        .main-content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 4fr; /* Sidebar is 1/5th of the width */
+            gap: 12px;
+        }
+
+        .sidebar { height: 100%; }
+
+        /* Right side: Inner grid for the large box and two smaller ones */
+        .inner-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 200px 60px; /* Top large area and bottom row height */
+            gap: 12px;
+        }
+
+        /* Span the large box across both columns of the inner grid */
+        .large-inner {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box header"></div>
+        
+        <div class="box hero"></div>
+        
+        <div class="main-content-wrapper">
+            <div class="box sidebar"></div>
+            
+            <div class="inner-grid">
+                <div class="box large-inner"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+            </div>
+        </div>
+
+        <div class="box footer"></div>
+    </div>
+
+</body>
+</html>

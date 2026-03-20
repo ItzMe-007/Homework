@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 15px;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border: 1px solid #ddd;
+        }
+
+        /* Standard black box styling */
+        .box {
+            background-color: black;
+        }
+
+        /* Top Header & Large Hero */
+        .header-slim { height: 40px; }
+        .hero-large { height: 250px; }
+        .footer-slim { height: 45px; }
+
+        /* Middle Grid: Four unequal columns */
+        /* Pattern looks like: thin, wide, wide, thin */
+        .mid-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1.5fr 1fr;
+            gap: 12px;
+            height: 180px;
+        }
+
+        /* Bottom Grid: 2/3 width and 1/3 width */
+        .bottom-split {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box header-slim"></div>
+
+        <div class="box hero-large"></div>
+
+        <div class="mid-grid">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+
+        <div class="bottom-split">
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+
+        <div class="box footer-slim"></div>
+    </div>
+
+</body>
+</html>

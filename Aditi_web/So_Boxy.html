@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #e5e5e5;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .canvas {
+            background-color: white;
+            padding: 15px;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border: 1px solid #bbb;
+        }
+
+        /* Generic black box style */
+        .box {
+            background-color: black;
+        }
+
+        /* Top Header & Navigation Bars */
+        .bar-slim { height: 40px; }
+        .bar-mid { height: 80px; }
+
+        /* --- Section 1: Complex Top Grid --- */
+        .top-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two main halves */
+            gap: 15px;
+        }
+
+        .left-feature { height: 300px; }
+
+        .right-sub-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 180px 105px; /* Large top, small bottom row */
+            gap: 15px;
+        }
+
+        .span-2 { grid-column: span 2; }
+
+        /* --- Section 2: Four Column Grid --- */
+        .four-col-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            height: 200px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="canvas">
+        <div class="box bar-slim"></div>
+
+        <div class="top-grid">
+            <div class="box left-feature"></div>
+            <div class="right-sub-grid">
+                <div class="box span-2"></div>
+                <div class="box"></div>
+                <div class="box"></div>
+            </div>
+        </div>
+
+        <div class="box bar-mid"></div>
+
+        <div class="four-col-grid">
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+        </div>
+
+        <div class="box bar-slim"></div>
+    </div>
+
+</body>
+</html>

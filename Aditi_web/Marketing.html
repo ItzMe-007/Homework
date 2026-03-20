@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            font-family: sans-serif;
+        }
+
+        /* The main container representing your image */
+        .container {
+            background-color: white;
+            padding: 15px;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px; /* Spacing between sections */
+            border: 1px solid #ddd;
+        }
+
+        /* Common styling for black boxes */
+        .box {
+            background-color: rgb(77, 75, 75);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Top Slim Bar */
+        .header-bar { height: 30px; }
+
+        /* Large Hero Section */
+        .hero { height: 200px; }
+
+        /* Three Column Grid Section */
+        .grid-section {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr; /* Middle column is slightly wider like the image */
+            gap: 10px;
+            height: 250px;
+        }
+
+        /* Bottom Slim Bar */
+        .footer-bar { height: 40px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="box header-bar">Header</div>
+        <div class="box hero">Hero / Feature</div>
+        
+        <div class="grid-section">
+            <div class="box">Left</div>
+            <div class="box">Center</div>
+            <div class="box">Right</div>
+        </div>
+
+        <div class="box footer-bar">Footer</div>
+    </div>
+
+</body>
+</html>
